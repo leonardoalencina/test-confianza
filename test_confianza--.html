@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Test de Confianza</title>
+<style>
+  body{font-family: Arial, sans-serif; padding:18px; line-height:1.35; max-width:1100px; margin:0 auto;}
+  h1{margin:0 0 10px 0; font-size:22px;}
+  .intro{background:#fafafa; border:1px solid #ddd; padding:14px; border-radius:8px; margin-bottom:14px;}
+  .intro p{margin:0; color:#222;}
+  table{border-collapse:collapse; width:100%;}
+  th,td{border:1px solid #999; padding:8px; vertical-align:top; font-size:14px;}
+  th{background:#f3f3f3; text-align:left;}
+  td.inputcol{width:190px; text-align:center;}
+  input.score{width:110px; padding:6px; font-size:14px; text-align:center;}
+  input.score:invalid, input.score:out-of-range{border:2px solid #b00020; outline:none; background:#fff5f5;}
+  .err{display:none; font-size:12px; color:#b00020; margin-top:4px;}
+  input.score:invalid + .err, input.score:out-of-range + .err{display:block;}
+  .sumrow{margin-top:10px; font-size:14px;}
+  .sumrow span{font-weight:bold;}
+  .warn{color:#b00020; font-weight:bold; display:none; margin-top:10px;}
+  .footer{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  button{padding:10px 12px; font-size:14px; cursor:pointer;}
+  .result{margin-top:16px; border:1px solid #222; border-radius:10px; padding:14px; display:none;}
+  .result h2{margin:0 0 8px 0; font-size:18px;}
+  .result ul{margin:0 0 10px 18px;}
+  .badge{display:inline-block; padding:3px 8px; border-radius:999px; border:1px solid #444; font-size:12px; margin-left:6px;}
+  .notejs{background:#fff7d6; border:1px solid #e6c200; padding:10px; border-radius:8px; margin:12px 0; font-size:13px;}
+</style>
+</head>
+<body>
+<h1>Test de Confianza</h1>
+<div class="intro"><p>Es un cuestionario de 18 preguntas, divididas en dos dimensiones: preguntas orientadas a PERSONAS y preguntas orientadas a TAREAS. El resultado indica estilos de confianza orientados a tareas o a personas. A cada pregunta o declaración se le asigna un valor numérico de 0 a 5, siendo 0 el más bajo ("Nunca") y 4 o 5 el valor más alto ("Siempre"). Los valores 1, 2, 3, representan valores intermedios ("A veces"). A continuación, encontrarán una lista de declaraciones acerca de la conducta de un líder. Lea cada una cuidadosamente, luego utilizando la escala provista decida cuál conducta se aplica más a usted. Para los mejores resultados trate de contestar lo más honesto que le sea posible.</p></div>
+<noscript>
+<div class="notejs"><b>Atención:</b> tu navegador tiene JavaScript desactivado. En ese caso no se puede calcular el total ni el resultado.</div>
+</noscript>
+<form id="testForm">
+<table>
+<thead><tr><th>Declaración</th><th class="inputcol">Valor (0 a 5)</th></tr></thead>
+<tbody>
+<tr>
+<td>1. Cuando tomo una decisión importante, avanzo aunque no tenga todas las certezas.</td>
+<td class="inputcol">
+<input class="score" id="v_1" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>2. Suelo cumplir conmigo mismo incluso cuando no tengo ganas.</td>
+<td class="inputcol">
+<input class="score" id="v_2" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>3. Confío en mi capacidad para aprender</td>
+<td class="inputcol">
+<input class="score" id="v_3" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>4. Me resulta fácil delegar y confiar en que otros pueden hacerlo bien.</td>
+<td class="inputcol">
+<input class="score" id="v_4" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>5. Mantengo el foco en lo que me propongo, aun cuando aparecen distracciones.</td>
+<td class="inputcol">
+<input class="score" id="v_5" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>6. Cuando fracaso, recupero la confianza en mí rápido</td>
+<td class="inputcol">
+<input class="score" id="v_6" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>7. Sostengo acciones en el tiempo, incluso cuando los resultados no son inmediatos.</td>
+<td class="inputcol">
+<input class="score" id="v_7" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>8. Me siento capaz de afrontar conversaciones difíciles sin evitarlas.</td>
+<td class="inputcol">
+<input class="score" id="v_8" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>9. Me resulta difícil sostenerme firme ante la opinión o el juicio de los demás.</td>
+<td class="inputcol">
+<input class="score" id="v_9" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>10. Me entreno y preparo para mejorar, en lugar de esperar sentirme seguro.</td>
+<td class="inputcol">
+<input class="score" id="v_10" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>11. Cuando algo sale mal, sigo avanzando sin quedarme atrapado en la duda.</td>
+<td class="inputcol">
+<input class="score" id="v_11" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>12. Confío en las personas que me rodean sin necesidad de controlarlas.</td>
+<td class="inputcol">
+<input class="score" id="v_12" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>13. Soy constante en lo que empiezo, aunque pierda motivación.</td>
+<td class="inputcol">
+<input class="score" id="v_13" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>14. Cuando enfrento cambios o desafíos, imagino primero los escenarios negativos.</td>
+<td class="inputcol">
+<input class="score" id="v_14" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>15. Actúo alineado con lo que digo, incluso cuando nadie me observa.</td>
+<td class="inputcol">
+<input class="score" id="v_15" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>16. Confío en mis emociones sin que ellas controlen mis decisiones.</td>
+<td class="inputcol">
+<input class="score" id="v_16" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>17. Siento inseguridad al expresar lo que pienso o siento por miedo al rechazo.</td>
+<td class="inputcol">
+<input class="score" id="v_17" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr><tr>
+<td>18. Avanzo desde la decisión, no desde la garantía de éxito.</td>
+<td class="inputcol">
+<input class="score" id="v_18" inputmode="numeric" max="5" min="0" step="1" type="number"/>
+<div class="err">Solo se permite un valor entre 0 y 5.</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="sumrow">Total: <span id="sum">0</span></div>
+<div class="warn" id="warnRange">Hay valores fuera de rango. Corregí los campos en rojo (0 a 5).</div>
+<div class="warn" id="warnTotal">El total debe quedar entre 0 y 90.</div>
+<div class="footer">
+<button onclick="showResult()" type="button">Ver resultado</button>
+<button id="btnReset" type="reset">Borrar valores</button>
+</div></form>
+
+<div aria-live="polite" class="result" id="result">
+<h2 id="r_title"></h2>
+<p id="r_range"></p>
+<ul id="r_bullets"></ul>
+<p><b>Aprendizaje:</b> <span id="r_learn"></span></p>
+</div>
+<script>
+const KEY = "TEST_CONFIANZA_FORM_v9";
+const PROFILES = [{"min": 0, "max": 35, "name": "PERFIL 1 – Confianza Reactiva", "range": "0 a 35 puntos", "bullets": ["Hay momentos de claridad y otros de retroceso.", "La confianza aparece cuando las condiciones son favorables.", "Se avanza, pero con pausas frecuentes."], "learn": "La confianza se fortalece cuando dejás de depender del ánimo."}, {"min": 36, "max": 60, "name": "PERFIL 2 – Confianza Intermitente", "range": "36 a 60 puntos", "bullets": ["Hay momentos de claridad y otros de retroceso.", "La confianza aparece cuando las condiciones son favorables.", "Se avanza, pero con pausas frecuentes."], "learn": "La confianza se fortalece cuando dejás de depender del ánimo."}, {"min": 61, "max": 75, "name": "PERFIL 3 – Confianza Funcional", "range": "61 a 75 puntos", "bullets": ["Confiás en vos y en otros en la mayoría de las situaciones.", "Tomás decisiones con responsabilidad.", "Sabés aprender del error."], "learn": "Estás listo para entrenar confianza como liderazgo sostenido."}, {"min": 76, "max": 90, "name": "PERFIL 4 – Confianza Sólida", "range": "76 a 90 puntos", "bullets": ["La confianza es una práctica consciente.", "Avanzás con incertidumbre sin paralizarte.", "Inspirás confianza en otros desde tu acción."], "learn": "Tu desafío no es confiar más, sino poner esa confianza al servicio de otros."}];
+
+function inputs(){ return Array.from(document.querySelectorAll("input.score")); }
+function anyInvalid(){ return inputs().some(i => !i.checkValidity()); }
+
+function recalc(){
+  let total = 0;
+  for (const i of inputs()){ 
+    // iOS: a veces valueAsNumber da NaN mientras se escribe; usamos value string.
+    if (i.value !== "" && i.checkValidity()) total += Number(i.value);
+  }
+  const sumEl = document.getElementById("sum");
+  if (sumEl) sumEl.textContent = String(total);
+  return total;
+}
+
+function pickProfile(total){
+  return PROFILES.find(p => total >= p.min && total <= p.max) || null;
+}
+
+function onAnyInput(){
+  document.getElementById("warnRange").style.display = anyInvalid() ? "block" : "none";
+  recalc();
+  save();
+}
+
+function save(){
+  if (anyInvalid()) return;
+  const obj = {};
+  for (const i of inputs()){ if (i.value !== "") obj[i.id] = i.value; }
+  try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch(e){}
+}
+
+function load(){
+  try {
+    const obj = JSON.parse(localStorage.getItem(KEY) || "{}");
+    for (const [id,val] of Object.entries(obj)) {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    }
+  } catch(e){}
+  onAnyInput();
+}
+
+function clearAll(){
+  if(!confirm("¿Borrar todos los valores cargados?")) return;
+  for (const i of inputs()) i.value = "";
+  try { localStorage.removeItem(KEY); } catch(e){}
+  document.getElementById("warnRange").style.display = "none";
+  document.getElementById("warnTotal").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  recalc();
+}
+
+function showResult(){
+  // fuerza recalcular por si el último campo quedó con el teclado abierto
+  const total = recalc();
+  const warnRange = document.getElementById("warnRange");
+  const warnTotal = document.getElementById("warnTotal");
+  const box = document.getElementById("result");
+
+  if (anyInvalid()) {
+    warnRange.style.display = "block";
+    warnTotal.style.display = "none";
+    box.style.display = "none";
+    return;
+  }
+  warnRange.style.display = "none";
+
+  const p = pickProfile(total);
+  if (!p) {
+    warnTotal.style.display = "block";
+    box.style.display = "none";
+    return;
+  }
+  warnTotal.style.display = "none";
+
+  document.getElementById("r_title").textContent = p.name;
+  document.getElementById("r_range").innerHTML = `Rango: <span class="badge">${p.range}</span> — Puntaje obtenido: <b>${total}</b>`;
+  const ul = document.getElementById("r_bullets");
+  ul.innerHTML = "";
+  for (const b of p.bullets) {
+    const li = document.createElement("li");
+    li.textContent = b;
+    ul.appendChild(li);
+  }
+  document.getElementById("r_learn").textContent = p.learn;
+  box.style.display = "block";
+  box.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+
+document.getElementById("testForm").addEventListener("reset", () => {
+  try { localStorage.removeItem(KEY); } catch(e){}
+  document.getElementById("warnRange").style.display = "none";
+  document.getElementById("warnTotal").style.display = "none";
+  document.getElementById("result").style.display = "none";
+  // esperar a que el reset limpie los inputs antes de recalcular
+  setTimeout(() => { recalc(); }, 0);
+});
+
+window.addEventListener("load", load);
+</script>
+</body>
+</html>
